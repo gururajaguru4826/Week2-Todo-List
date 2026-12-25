@@ -1,7 +1,11 @@
+
 // Get HTML elements
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const taskList = document.getElementById("taskList");
+
+const fetchButton = document.getElementById("fetchButton");
+const fetchResult = document.getElementById("fetchResult");
 
 // Load saved tasks
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -73,5 +77,28 @@ taskForm.addEventListener("submit", function(event) {
     taskInput.value = "";
 });
 
-// Show saved tasks when page opens
+// Fetch API practice
+fetchButton.addEventListener("click", async function() {
+    fetchResult.textContent = "Loading...";
+
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos/1"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch data");
+        }
+
+        const data = await response.json();
+
+        fetchResult.textContent = "Sample Task: " + data.title;
+
+    } catch (error) {
+        fetchResult.textContent = "Error: Unable to load data.";
+        console.error(error);
+    }
+});
+
+// Display saved tasks when page opens
 displayTasks();
